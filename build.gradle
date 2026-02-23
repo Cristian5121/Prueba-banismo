@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.2.1'
+}
+
+group = 'com.cristian.automation'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    serenityVersion = '4.2.1'
+    cucumberVersion = '7.18.1'
+    junitVersion = '4.13.2'
+    pdfboxVersion = '2.0.30'
+}
+
+dependencies {
+    testImplementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-ensure:${serenityVersion}"
+
+    // ✅ Este es el conector correcto Cucumber + Serenity
+    testImplementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+
+    // ✅ Cucumber con JUnit4 (NO platform engine)
+    testImplementation "io.cucumber:cucumber-java:${cucumberVersion}"
+    testImplementation "io.cucumber:cucumber-junit:${cucumberVersion}"
+
+    // ✅ JUnit4 runner
+    testImplementation "junit:junit:${junitVersion}"
+
+    testImplementation "org.apache.pdfbox:pdfbox:${pdfboxVersion}"
+}
+
+test {
+    useJUnit() // ✅ NO useJUnitPlatform()
+    systemProperty "file.encoding", "UTF-8"
+}
